@@ -448,5 +448,5 @@ app.delete('/api/karaoke/:id', route('host', async (req, res) => {
 // ---------- start ----------
 
 fs.mkdir(DATA_DIR, { recursive: true }).then(() => serialized(migrateFromFamilies)).then(() => {
-  app.listen(PORT, () => console.log(`🎄 Christmas Party Planner running on http://localhost:${PORT}`));
+  app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`🎄 Christmas Party Planner running on http://localhost:${PORT}`));
 });
